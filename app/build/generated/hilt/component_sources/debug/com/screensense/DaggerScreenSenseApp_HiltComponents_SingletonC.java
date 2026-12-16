@@ -19,12 +19,15 @@ import com.screensense.data.local.dao.ExportRecordDao;
 import com.screensense.data.settings.SettingsRepository;
 import com.screensense.data.usage.CategoryClassifier;
 import com.screensense.data.usage.NotificationAccess;
+import com.screensense.data.usage.SystemAppDetector;
 import com.screensense.data.usage.UsageAccessChecker;
 import com.screensense.data.usage.UsageCollector;
 import com.screensense.di.DatabaseModule_DbFactory;
 import com.screensense.di.DatabaseModule_ExportRecordsFactory;
 import com.screensense.presentation.RootViewModel;
 import com.screensense.presentation.RootViewModel_HiltModules;
+import com.screensense.presentation.calibration.CalibrationViewModel;
+import com.screensense.presentation.calibration.CalibrationViewModel_HiltModules;
 import com.screensense.presentation.export.ExportHistoryViewModel;
 import com.screensense.presentation.export.ExportHistoryViewModel_HiltModules;
 import com.screensense.presentation.export.ExportViewModel;
@@ -35,6 +38,8 @@ import com.screensense.presentation.onboarding.OnboardingViewModel;
 import com.screensense.presentation.onboarding.OnboardingViewModel_HiltModules;
 import com.screensense.presentation.permission.PermissionViewModel;
 import com.screensense.presentation.permission.PermissionViewModel_HiltModules;
+import com.screensense.presentation.types.UsageTypesViewModel;
+import com.screensense.presentation.types.UsageTypesViewModel_HiltModules;
 import com.screensense.worker.UsageCollectionWorker;
 import com.screensense.worker.UsageCollectionWorker_AssistedFactory;
 import dagger.hilt.android.ActivityRetainedLifecycle;
@@ -399,7 +404,7 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
 
     @Override
     public Map<Class<?>, Boolean> getViewModelKeys() {
-      return LazyClassKeyMap.<Boolean>of(MapBuilder.<String, Boolean>newMapBuilder(6).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportHistoryViewModel, ExportHistoryViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportViewModel, ExportViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_home_HomeViewModel, HomeViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_onboarding_OnboardingViewModel, OnboardingViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_permission_PermissionViewModel, PermissionViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_RootViewModel, RootViewModel_HiltModules.KeyModule.provide()).build());
+      return LazyClassKeyMap.<Boolean>of(MapBuilder.<String, Boolean>newMapBuilder(8).put(LazyClassKeyProvider.com_screensense_presentation_calibration_CalibrationViewModel, CalibrationViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportHistoryViewModel, ExportHistoryViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportViewModel, ExportViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_home_HomeViewModel, HomeViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_onboarding_OnboardingViewModel, OnboardingViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_permission_PermissionViewModel, PermissionViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_RootViewModel, RootViewModel_HiltModules.KeyModule.provide()).put(LazyClassKeyProvider.com_screensense_presentation_types_UsageTypesViewModel, UsageTypesViewModel_HiltModules.KeyModule.provide()).build());
     }
 
     @Override
@@ -419,35 +424,45 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_screensense_presentation_permission_PermissionViewModel = "com.screensense.presentation.permission.PermissionViewModel";
-
-      static String com_screensense_presentation_export_ExportViewModel = "com.screensense.presentation.export.ExportViewModel";
-
-      static String com_screensense_presentation_RootViewModel = "com.screensense.presentation.RootViewModel";
-
       static String com_screensense_presentation_home_HomeViewModel = "com.screensense.presentation.home.HomeViewModel";
 
-      static String com_screensense_presentation_onboarding_OnboardingViewModel = "com.screensense.presentation.onboarding.OnboardingViewModel";
+      static String com_screensense_presentation_permission_PermissionViewModel = "com.screensense.presentation.permission.PermissionViewModel";
 
       static String com_screensense_presentation_export_ExportHistoryViewModel = "com.screensense.presentation.export.ExportHistoryViewModel";
 
-      @KeepFieldType
-      PermissionViewModel com_screensense_presentation_permission_PermissionViewModel2;
+      static String com_screensense_presentation_types_UsageTypesViewModel = "com.screensense.presentation.types.UsageTypesViewModel";
 
-      @KeepFieldType
-      ExportViewModel com_screensense_presentation_export_ExportViewModel2;
+      static String com_screensense_presentation_onboarding_OnboardingViewModel = "com.screensense.presentation.onboarding.OnboardingViewModel";
 
-      @KeepFieldType
-      RootViewModel com_screensense_presentation_RootViewModel2;
+      static String com_screensense_presentation_RootViewModel = "com.screensense.presentation.RootViewModel";
+
+      static String com_screensense_presentation_calibration_CalibrationViewModel = "com.screensense.presentation.calibration.CalibrationViewModel";
+
+      static String com_screensense_presentation_export_ExportViewModel = "com.screensense.presentation.export.ExportViewModel";
 
       @KeepFieldType
       HomeViewModel com_screensense_presentation_home_HomeViewModel2;
 
       @KeepFieldType
-      OnboardingViewModel com_screensense_presentation_onboarding_OnboardingViewModel2;
+      PermissionViewModel com_screensense_presentation_permission_PermissionViewModel2;
 
       @KeepFieldType
       ExportHistoryViewModel com_screensense_presentation_export_ExportHistoryViewModel2;
+
+      @KeepFieldType
+      UsageTypesViewModel com_screensense_presentation_types_UsageTypesViewModel2;
+
+      @KeepFieldType
+      OnboardingViewModel com_screensense_presentation_onboarding_OnboardingViewModel2;
+
+      @KeepFieldType
+      RootViewModel com_screensense_presentation_RootViewModel2;
+
+      @KeepFieldType
+      CalibrationViewModel com_screensense_presentation_calibration_CalibrationViewModel2;
+
+      @KeepFieldType
+      ExportViewModel com_screensense_presentation_export_ExportViewModel2;
     }
   }
 
@@ -457,6 +472,8 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
     private final ActivityRetainedCImpl activityRetainedCImpl;
 
     private final ViewModelCImpl viewModelCImpl = this;
+
+    private Provider<CalibrationViewModel> calibrationViewModelProvider;
 
     private Provider<ExportHistoryViewModel> exportHistoryViewModelProvider;
 
@@ -469,6 +486,8 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
     private Provider<PermissionViewModel> permissionViewModelProvider;
 
     private Provider<RootViewModel> rootViewModelProvider;
+
+    private Provider<UsageTypesViewModel> usageTypesViewModelProvider;
 
     private ViewModelCImpl(SingletonCImpl singletonCImpl,
         ActivityRetainedCImpl activityRetainedCImpl, SavedStateHandle savedStateHandleParam,
@@ -483,17 +502,19 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
     @SuppressWarnings("unchecked")
     private void initialize(final SavedStateHandle savedStateHandleParam,
         final ViewModelLifecycle viewModelLifecycleParam) {
-      this.exportHistoryViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 0);
-      this.exportViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 1);
-      this.homeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
-      this.onboardingViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
-      this.permissionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
-      this.rootViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
+      this.calibrationViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 0);
+      this.exportHistoryViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 1);
+      this.exportViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
+      this.homeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
+      this.onboardingViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
+      this.permissionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
+      this.rootViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 6);
+      this.usageTypesViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 7);
     }
 
     @Override
     public Map<Class<?>, javax.inject.Provider<ViewModel>> getHiltViewModelMap() {
-      return LazyClassKeyMap.<javax.inject.Provider<ViewModel>>of(MapBuilder.<String, javax.inject.Provider<ViewModel>>newMapBuilder(6).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportHistoryViewModel, ((Provider) exportHistoryViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportViewModel, ((Provider) exportViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_home_HomeViewModel, ((Provider) homeViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_onboarding_OnboardingViewModel, ((Provider) onboardingViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_permission_PermissionViewModel, ((Provider) permissionViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_RootViewModel, ((Provider) rootViewModelProvider)).build());
+      return LazyClassKeyMap.<javax.inject.Provider<ViewModel>>of(MapBuilder.<String, javax.inject.Provider<ViewModel>>newMapBuilder(8).put(LazyClassKeyProvider.com_screensense_presentation_calibration_CalibrationViewModel, ((Provider) calibrationViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportHistoryViewModel, ((Provider) exportHistoryViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_export_ExportViewModel, ((Provider) exportViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_home_HomeViewModel, ((Provider) homeViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_onboarding_OnboardingViewModel, ((Provider) onboardingViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_permission_PermissionViewModel, ((Provider) permissionViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_RootViewModel, ((Provider) rootViewModelProvider)).put(LazyClassKeyProvider.com_screensense_presentation_types_UsageTypesViewModel, ((Provider) usageTypesViewModelProvider)).build());
     }
 
     @Override
@@ -503,17 +524,27 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
+      static String com_screensense_presentation_onboarding_OnboardingViewModel = "com.screensense.presentation.onboarding.OnboardingViewModel";
+
+      static String com_screensense_presentation_export_ExportHistoryViewModel = "com.screensense.presentation.export.ExportHistoryViewModel";
+
       static String com_screensense_presentation_home_HomeViewModel = "com.screensense.presentation.home.HomeViewModel";
 
       static String com_screensense_presentation_permission_PermissionViewModel = "com.screensense.presentation.permission.PermissionViewModel";
 
       static String com_screensense_presentation_RootViewModel = "com.screensense.presentation.RootViewModel";
 
-      static String com_screensense_presentation_onboarding_OnboardingViewModel = "com.screensense.presentation.onboarding.OnboardingViewModel";
-
-      static String com_screensense_presentation_export_ExportHistoryViewModel = "com.screensense.presentation.export.ExportHistoryViewModel";
+      static String com_screensense_presentation_types_UsageTypesViewModel = "com.screensense.presentation.types.UsageTypesViewModel";
 
       static String com_screensense_presentation_export_ExportViewModel = "com.screensense.presentation.export.ExportViewModel";
+
+      static String com_screensense_presentation_calibration_CalibrationViewModel = "com.screensense.presentation.calibration.CalibrationViewModel";
+
+      @KeepFieldType
+      OnboardingViewModel com_screensense_presentation_onboarding_OnboardingViewModel2;
+
+      @KeepFieldType
+      ExportHistoryViewModel com_screensense_presentation_export_ExportHistoryViewModel2;
 
       @KeepFieldType
       HomeViewModel com_screensense_presentation_home_HomeViewModel2;
@@ -525,13 +556,13 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
       RootViewModel com_screensense_presentation_RootViewModel2;
 
       @KeepFieldType
-      OnboardingViewModel com_screensense_presentation_onboarding_OnboardingViewModel2;
-
-      @KeepFieldType
-      ExportHistoryViewModel com_screensense_presentation_export_ExportHistoryViewModel2;
+      UsageTypesViewModel com_screensense_presentation_types_UsageTypesViewModel2;
 
       @KeepFieldType
       ExportViewModel com_screensense_presentation_export_ExportViewModel2;
+
+      @KeepFieldType
+      CalibrationViewModel com_screensense_presentation_calibration_CalibrationViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -555,23 +586,29 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
       @Override
       public T get() {
         switch (id) {
-          case 0: // com.screensense.presentation.export.ExportHistoryViewModel 
+          case 0: // com.screensense.presentation.calibration.CalibrationViewModel 
+          return (T) new CalibrationViewModel(singletonCImpl.dbProvider.get(), singletonCImpl.usageCollectorProvider.get());
+
+          case 1: // com.screensense.presentation.export.ExportHistoryViewModel 
           return (T) new ExportHistoryViewModel(singletonCImpl.exportRecordDao(), singletonCImpl.exportManagerProvider.get());
 
-          case 1: // com.screensense.presentation.export.ExportViewModel 
+          case 2: // com.screensense.presentation.export.ExportViewModel 
           return (T) new ExportViewModel(singletonCImpl.exportManagerProvider.get(), ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 2: // com.screensense.presentation.home.HomeViewModel 
+          case 3: // com.screensense.presentation.home.HomeViewModel 
           return (T) new HomeViewModel(singletonCImpl.reportLoaderProvider.get(), singletonCImpl.usageAccessCheckerProvider.get());
 
-          case 3: // com.screensense.presentation.onboarding.OnboardingViewModel 
+          case 4: // com.screensense.presentation.onboarding.OnboardingViewModel 
           return (T) new OnboardingViewModel(singletonCImpl.settingsRepositoryProvider.get());
 
-          case 4: // com.screensense.presentation.permission.PermissionViewModel 
+          case 5: // com.screensense.presentation.permission.PermissionViewModel 
           return (T) new PermissionViewModel(singletonCImpl.usageAccessCheckerProvider.get(), singletonCImpl.notificationAccessProvider.get(), singletonCImpl.settingsRepositoryProvider.get());
 
-          case 5: // com.screensense.presentation.RootViewModel 
+          case 6: // com.screensense.presentation.RootViewModel 
           return (T) new RootViewModel(singletonCImpl.settingsRepositoryProvider.get(), singletonCImpl.usageAccessCheckerProvider.get());
+
+          case 7: // com.screensense.presentation.types.UsageTypesViewModel 
+          return (T) new UsageTypesViewModel(singletonCImpl.reportLoaderProvider.get());
 
           default: throw new AssertionError(id);
         }
@@ -679,6 +716,10 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
       return new CategoryClassifier(ApplicationContextModule_ProvideContextFactory.provideContext(applicationContextModule));
     }
 
+    private SystemAppDetector systemAppDetector() {
+      return new SystemAppDetector(ApplicationContextModule_ProvideContextFactory.provideContext(applicationContextModule));
+    }
+
     private Map<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>> mapOfStringAndProviderOfWorkerAssistedFactoryOf(
         ) {
       return Collections.<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>>singletonMap("com.screensense.worker.UsageCollectionWorker", ((Provider) usageCollectionWorker_AssistedFactoryProvider));
@@ -752,7 +793,7 @@ public final class DaggerScreenSenseApp_HiltComponents_SingletonC {
           };
 
           case 1: // com.screensense.data.usage.UsageCollector 
-          return (T) new UsageCollector(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.dbProvider.get(), singletonCImpl.usageAccessCheckerProvider.get(), singletonCImpl.categoryClassifier());
+          return (T) new UsageCollector(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.dbProvider.get(), singletonCImpl.usageAccessCheckerProvider.get(), singletonCImpl.categoryClassifier(), singletonCImpl.systemAppDetector());
 
           case 2: // com.screensense.data.local.ScreenSenseDatabase 
           return (T) DatabaseModule_DbFactory.db(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));

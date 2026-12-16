@@ -12,8 +12,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.screensense.core.theme.SsColors
 import com.screensense.core.ui.ScreenSenseLogo
-import kotlin.math.abs
-import kotlin.math.roundToInt
+import androidx.compose.ui.graphics.Color
+import com.screensense.compare.ChangeText
+import com.screensense.compare.Direction
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) =
@@ -48,29 +49,26 @@ fun PeriodTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Uni
         }
     }
 
-/** change is a fraction (0.18 = +18%). Less screen time is shown in teal, more in amber; never alarming red. */
+/** Colour follows meaning, not sign: less screen time (or more productive time) is teal, the opposite amber, never alarming red. */
 @Composable
-fun Delta(change: Double?, suffix: String, big: Boolean = false, modifier: Modifier = Modifier) {
-    if (change == null) {
-        Text("Not enough data to compare", modifier, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    } else {
-        val pct = abs(change * 100).roundToInt()
-        val (txt, color) = when {
-            pct == 0 -> "≈ same" to MaterialTheme.colorScheme.onSurfaceVariant
-            change < 0 -> "▼ $pct%" to SsColors.Secondary
-            else -> "▲ $pct%" to SsColors.Warning
-        }
-        Row(modifier, verticalAlignment = Alignment.Bottom) {
-            Text(txt, style = if (big) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge, color = color)
-            Text("  $suffix", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = if (big) 4.dp else 1.dp))
-        }
+fun changeColor(c: ChangeText, lowerIsBetter: Boolean?): Color = when {
+    c.direction == Direction.SAME || lowerIsBetter == null -> MaterialTheme.colorScheme.onSurfaceVariant
+    (c.direction == Direction.DOWN) == lowerIsBetter -> SsColors.Secondary
+    else -> SsColors.Warning
+}
+
+@Composable
+fun ChangeLine(change: ChangeText, suffix: String, lowerIsBetter: Boolean? = true, big: Boolean = false, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.Bottom) {
+        Text(change.text, style = (if (big) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.labelLarge).copy(fontFeatureSettings = "tnum"), color = changeColor(change, lowerIsBetter))
+        Text("  $suffix", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = if (big) 4.dp else 1.dp))
     }
 }
 
 @Composable
-fun Stat(label: String, value: String, sub: String = "", modifier: Modifier = Modifier) =
+fun Stat(label: String, value: String, sub: String = "", modifier: Modifier = Modifier, labelLines: Int = 1) =
     Column(modifier) {
-        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, minLines = labelLines, maxLines = labelLines)
         Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
         if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
     }

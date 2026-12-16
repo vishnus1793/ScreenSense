@@ -1,9 +1,8 @@
 package com.screensense.export
 
+import com.screensense.compare.ChangeFormat
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 sealed interface Block {
     data class H(val text: String, val level: Int = 2) : Block
@@ -103,14 +102,13 @@ object ReportBlocks {
         return ReportDoc("ScreenSense", periodLabel(d.range), b)
     }
 
-    /** Plain words, no symbols: works in every format and font. */
+    /** "+50% per day vs the previous period (1h 30m vs 1h per day)": signed change plus both figures. */
     private fun heroNote(d: ReportData, c: ExportConfig): String? {
         val p = d.previous; val t = d.totals
-        if (!c.includeComparison || p == null || d.previousRange == null || p.avgDailyMs <= 0 || t.daysWithData == 0) return null
-        val pct = abs((t.avgDailyMs - p.avgDailyMs).toDouble() / p.avgDailyMs * 100).roundToInt()
-        if (pct == 0) return "About the same as the previous period"
-        val unit = if (d.range.days > 1) " per day than the previous period" else " than the previous day"
-        return "$pct% ${if (t.avgDailyMs < p.avgDailyMs) "less" else "more"}$unit"
+        if (!c.includeComparison || p == null || d.previousRange == null || t.daysWithData == 0 || p.avgDailyMs < ChangeFormat.MIN_TIME_BASE_MS) return null
+        val ch = ChangeFormat.percent((t.avgDailyMs - p.avgDailyMs).toDouble() / p.avgDailyMs)
+        val multi = d.range.days > 1
+        return "${ch.text} ${if (multi) "per day vs the previous period" else "vs the previous day"} (${Fmt.duration(t.avgDailyMs)} vs ${Fmt.duration(p.avgDailyMs)}${if (multi) " per day" else ""})"
     }
     private fun more(n: Int, max: Int, what: String) = if (n > max) "Showing $max of $n $what. Export CSV, JSON or Excel for everything." else null
     private fun trendChart(d: ReportData): Block.Bars =

@@ -8,8 +8,8 @@ import com.screensense.data.local.entity.*
 // Schema is exported to app/schemas. Add Migration objects here when bumping `version`.
 @Database(
     entities = [AppUsageEntity::class, UsageSessionEntity::class, DailySummaryEntity::class,
-        InsightEntity::class, AppCategoryEntity::class, GoalEntity::class, ExportRecordEntity::class],
-    version = 2, exportSchema = true,
+        InsightEntity::class, AppCategoryEntity::class, GoalEntity::class, ExportRecordEntity::class, AppFilterEntity::class],
+    version = 3, exportSchema = true,
 )
 abstract class ScreenSenseDatabase : RoomDatabase() {
     abstract fun sessionDao(): SessionDao
@@ -19,4 +19,5 @@ abstract class ScreenSenseDatabase : RoomDatabase() {
     abstract fun insightDao(): InsightDao
     abstract fun goalDao(): GoalDao
     abstract fun exportRecordDao(): ExportRecordDao
+    abstract fun appFilterDao(): AppFilterDao
 }

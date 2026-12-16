@@ -1,17 +1,17 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:31:9-37:20
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:36:9-42:20
 	android:grantUriPermissions
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:35:13-47
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:40:13-47
 	android:authorities
 		INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:33:13-64
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:38:13-64
 	android:exported
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:34:13-37
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:39:13-37
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:32:13-62
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:37:13-62
 provider#androidx.startup.InitializationProvider
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:40:9-47:20
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:45:9-52:20
 MERGED from [androidx.work:work-runtime:2.10.0] /home/vishnu/.gradle/caches/8.9/transforms/e779c2dda72145dcb5e91b95ed9be790/transformed/work-runtime-2.10.0/AndroidManifest.xml:29:9-37:20
 MERGED from [androidx.work:work-runtime:2.10.0] /home/vishnu/.gradle/caches/8.9/transforms/e779c2dda72145dcb5e91b95ed9be790/transformed/work-runtime-2.10.0/AndroidManifest.xml:29:9-37:20
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/vishnu/.gradle/caches/8.9/transforms/1ae015a39530eadf90ff5208ccafc72a/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
@@ -23,19 +23,19 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/vishnu/.gra
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/vishnu/.gradle/caches/8.9/transforms/52e6cee5693990a1f370fbfeb7cd1555/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/vishnu/.gradle/caches/8.9/transforms/52e6cee5693990a1f370fbfeb7cd1555/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
 	tools:node
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:44:13-31
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:49:13-31
 	android:authorities
 		INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:42:13-68
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:47:13-68
 	android:exported
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:43:13-37
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:48:13-37
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:41:13-67
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:46:13-67
 manifest
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-49:12
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-49:12
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-49:12
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-49:12
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-54:12
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-54:12
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-54:12
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:2:1-54:12
 MERGED from [androidx.hilt:hilt-navigation-compose:1.2.0] /home/vishnu/.gradle/caches/8.9/transforms/86aaf6f6711af5f4c1c3581e48f59997/transformed/hilt-navigation-compose-1.2.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.hilt:hilt-navigation:1.2.0] /home/vishnu/.gradle/caches/8.9/transforms/db41742d1e84a946a13bb6d71a24f58b/transformed/hilt-navigation-1.2.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.navigation:navigation-common:2.8.5] /home/vishnu/.gradle/caches/8.9/transforms/b5432d6f2e2edadbdc9b7e0ca624d7d0/transformed/navigation-common-2.8.5/AndroidManifest.xml:17:1-22:12
@@ -130,7 +130,7 @@ ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:
 	android:name
 		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:7:22-74
 queries
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:10:5-15:15
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:10:5-20:15
 intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
 ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:11:9-14:18
 action#android.intent.action.MAIN
@@ -141,9 +141,15 @@ category#android.intent.category.LAUNCHER
 ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:13:13-73
 	android:name
 		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:13:23-70
+intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.HOME
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:16:9-19:18
+category#android.intent.category.HOME
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:18:13-69
+	android:name
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:18:23-66
 application
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:17:5-48:19
-INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:17:5-48:19
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:22:5-53:19
+INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:22:5-53:19
 MERGED from [androidx.compose.ui:ui-test-manifest:1.7.6] /home/vishnu/.gradle/caches/8.9/transforms/ccb468aecdf83bc3fae39f98002ae9cd/transformed/ui-test-manifest-1.7.6/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-test-manifest:1.7.6] /home/vishnu/.gradle/caches/8.9/transforms/ccb468aecdf83bc3fae39f98002ae9cd/transformed/ui-test-manifest-1.7.6/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.work:work-runtime:2.10.0] /home/vishnu/.gradle/caches/8.9/transforms/e779c2dda72145dcb5e91b95ed9be790/transformed/work-runtime-2.10.0/AndroidManifest.xml:28:5-143:19
@@ -167,40 +173,40 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/vishn
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] /home/vishnu/.gradle/caches/8.9/transforms/5488dcac22d0b780941d01dd10c2b70d/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 	android:label
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:22:9-36
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:27:9-36
 	android:roundIcon
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:21:9-54
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:26:9-54
 	android:icon
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:20:9-43
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:25:9-43
 	android:allowBackup
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:19:9-36
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:24:9-36
 	android:theme
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:23:9-49
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:28:9-49
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:18:9-39
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:23:9-39
 activity#com.screensense.MainActivity
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:24:9-29:20
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:29:9-34:20
 	android:exported
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:24:48-71
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:29:48-71
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:24:19-47
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:29:19-47
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:25:13-28:29
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:30:13-33:29
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:36:13-112
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:41:13-112
 	android:resource
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:36:75-109
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:41:75-109
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:36:24-74
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:41:24-74
 meta-data#androidx.work.WorkManagerInitializer
-ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:45:13-46:72
+ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:50:13-51:72
 REJECTED from [androidx.work:work-runtime:2.10.0] /home/vishnu/.gradle/caches/8.9/transforms/e779c2dda72145dcb5e91b95ed9be790/transformed/work-runtime-2.10.0/AndroidManifest.xml:34:13-36:52
 	tools:node
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:46:50-69
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:51:50-69
 	android:value
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:46:17-49
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:51:17-49
 	android:name
-		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:45:24-75
+		ADDED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml:50:24-75
 uses-sdk
 INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/vishnu/Projects/ScreenSense_1/app/src/main/AndroidManifest.xml

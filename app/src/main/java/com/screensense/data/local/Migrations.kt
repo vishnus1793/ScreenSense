@@ -12,3 +12,10 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_export_record_createdAt` ON `export_record` (`createdAt`)")
     }
 }
+
+/** v2 -> v3: adds the per-app "counts towards screen time" filter. Existing sessions are kept, so history can be recalculated. */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `app_filter` (`packageName` TEXT NOT NULL, `ignored` INTEGER NOT NULL, `auto` INTEGER NOT NULL, PRIMARY KEY(`packageName`))")
+    }
+}

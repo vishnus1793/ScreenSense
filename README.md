@@ -1,4 +1,4 @@
-# ScreenSense v0.6 (minimal branded reports, day comparison, dashboard, usage personality, Export Center)
+# ScreenSense v0.8 (usage types explorer, professional comparisons, calibration, minimal branded reports, day comparison, dashboard, usage personality, Export Center)
 Kotlin, Jetpack Compose, Hilt, Room, DataStore, WorkManager. minSdk 29.
 
 ## Build
@@ -72,3 +72,20 @@ One shared design language (the same as the dashboard): brand ring, a single lar
 - **TXT:** same order with uppercase labels, thin rules and aligned columns.
 - **Excel:** no fill colors or gridlines; grey small-caps header with a hairline, bold total row with a top hairline. Still filterable with a frozen header row.
 - **Simpler content:** documents now show 15 apps / 45 days, plain-word comparison ("12% less per day than the previous period"), and only the columns people read (name, category, time, share, opens). Package names, timestamps and per-session data remain in CSV, JSON and Excel, which are data formats and are not styled.
+
+## v0.7: Calibration
+Found from a real device screenshot: "2327%" (4 min yesterday by 8:38 AM vs 1h52m today) and "Pie Launcher 42m, 280 opens, every 1 min".
+- **Fair percentages:** a percentage needs a base of 10+ minutes and (for like-for-like) at least an hour of the day. Otherwise the app shows the plain difference ("▲ 1h 48m vs yesterday at this time") and says why. Jumps of 4x or more read as multiples ("▲ 4.2×"). First hour of the day: "Too early to compare".
+- **Calibrate screen** (Home > "Numbers look off? Calibrate"): every app from the last 7 days with total, sessions and average length, and a switch for "counts as screen time". Switching recalculates the entire stored history, and can be undone.
+- **Auto exclusions:** home launchers, keyboards and system UI start excluded (user choices always win).
+- **Helper detection:** apps with 100+ sessions per active day averaging under 15 s are flagged as likely overlay / gesture helpers ("may be inflating your numbers"). They are suggested, never excluded silently.
+- **How it stays correct:** all sessions are now stored; per-app, daily, hourly, persona, comparison and export data are all built with the same filter. DB is version 3 (`MIGRATION_2_3`).
+- Dashboard: "opens" replaces the duplicate "sessions" count; the three comparison labels now align.
+- Tests: `CalibrationTest` (ignore logic, advisor on the Pie Launcher pattern), `DeltaFormatTest`, new `DayCompareTest` cases for the screenshot scenario.
+
+## v0.8: Professional comparisons, today vs yesterday, usage types explorer
+- **Change formatting (`compare/ChangeFormat`)**, used everywhere: signed values with a true minus (+18%, −6.0%), one decimal under 10%, whole numbers from 10%, "0%" under 0.5%, multiples from +300% (×4.2), percentage points (pp) for shares, tabular numerals, and a base of at least 10 minutes / 10 opens before any percentage is shown (otherwise the plain difference, e.g. +1h 48m, with the reason).
+- **Today vs yesterday only:** a table of Screen time, App opens, Productive time, Distracting time and Productive share, with Today, Yesterday and Change columns and a plain-English headline. Two bases: **Same time** (both days from 00:00 to now, the fair one) and **Full day** (today so far vs all of yesterday). Colours follow meaning: less screen time or more productive time is teal, the opposite amber.
+- **Usage types explorer** (Dashboard > "Explore all types"): all 10 types ranked by your match %, each expandable to show how it is decided, your own numbers behind the score, what it can mean and a small experiment to try.
+- Reports use the same formatting (hero note: "+50% per day vs the previous period (1h 30m vs 1h per day)").
+- Tests: `ChangeFormatTest`, `DayCompareTest`, `CompareViewTest`, `PersonaTest.everyTypeIsListed...`.

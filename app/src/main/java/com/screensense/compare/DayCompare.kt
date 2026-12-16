@@ -1,44 +1,42 @@
 package com.screensense.compare
 
+import com.screensense.domain.ProductivityType
 import com.screensense.export.SessionRow
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Today is unfinished, so comparing it with a full yesterday is unfair. We show:
- *  - like-for-like: today so far vs yesterday up to the same time of day (the headline),
- *  - today so far vs the whole of yesterday,
- *  - yesterday vs the day before (both complete).
- * Changes are fractions (0.18 = +18%). They are null when the base is too small to be meaningful.
- */
-data class DayComparison(
-    val todaySoFarMs: Long, val yesterdaySameTimeMs: Long, val yesterdayFullMs: Long, val dayBeforeFullMs: Long,
-    val likeForLike: Double?, val vsYesterdayFull: Double?, val yesterdayVsDayBefore: Double?,
-)
+/** Usage inside one time window of one day. Opens = sessions that STARTED inside the window. */
+data class DayWindow(val screenMs: Long, val opens: Int, val productiveMs: Long, val distractingMs: Long) {
+    val productiveShare: Double? get() = if (screenMs >= ChangeFormat.MIN_TIME_BASE_MS) productiveMs.toDouble() / screenMs else null
+}
+
+/** Today so far, yesterday up to the same clock time, and all of yesterday. Nothing older is involved. */
+data class DayComparison(val today: DayWindow, val yesterdaySame: DayWindow, val yesterdayFull: DayWindow, val elapsedMs: Long) {
+    val clock: String get() { val m = elapsedMs / 60_000; return String.format(Locale.US, "%02d:%02d", m / 60, m % 60) }
+}
 
 object DayCompare {
-    const val MIN_BASE_MS = 60_000L            // need at least 1 minute on the base day
-    const val MIN_ELAPSED_MS = 15 * 60_000L    // like-for-like is meaningless right after midnight
+    const val MIN_ELAPSED_MS = 60 * 60_000L    // a same-time comparison is meaningless in the first hour of the day
 
-    fun change(now: Long, base: Long): Double? = if (base >= MIN_BASE_MS) (now - base).toDouble() / base else null
-
-    fun compute(sessions: List<SessionRow>, today: LocalDate, nowMs: Long, zone: ZoneId): DayComparison {
+    fun compute(sessions: List<SessionRow>, typeOf: (String) -> ProductivityType, today: LocalDate, nowMs: Long, zone: ZoneId): DayComparison {
         fun startOf(d: LocalDate) = d.atStartOfDay(zone).toInstant().toEpochMilli()
-        val t0 = startOf(today); val y0 = startOf(today.minusDays(1)); val b0 = startOf(today.minusDays(2))
+        val t0 = startOf(today); val y0 = startOf(today.minusDays(1))
         val elapsed = (nowMs - t0).coerceAtLeast(0)
-        // sessions are clipped to the window, so one that crosses midnight counts on both days
-        fun overlap(from: Long, to: Long) = sessions.sumOf { max(0L, min(it.end, to) - max(it.start, from)) }
-        val todaySoFar = overlap(t0, nowMs)
-        val ySame = overlap(y0, min(y0 + elapsed, t0))
-        val yFull = overlap(y0, t0)
-        val bFull = overlap(b0, y0)
-        return DayComparison(
-            todaySoFar, ySame, yFull, bFull,
-            likeForLike = if (elapsed >= MIN_ELAPSED_MS) change(todaySoFar, ySame) else null,
-            vsYesterdayFull = change(todaySoFar, yFull),
-            yesterdayVsDayBefore = change(yFull, bFull),
-        )
+        fun window(from: Long, to: Long): DayWindow {
+            var screen = 0L; var opens = 0; var prod = 0L; var dist = 0L
+            for (s in sessions) {
+                val o = max(0L, min(s.end, to) - max(s.start, from))   // sessions are clipped, so one crossing midnight counts on both days
+                if (o > 0) {
+                    screen += o
+                    when (typeOf(s.pkg)) { ProductivityType.PRODUCTIVE -> prod += o; ProductivityType.DISTRACTING -> dist += o; ProductivityType.NEUTRAL -> Unit }
+                }
+                if (s.start >= from && s.start < to) opens++
+            }
+            return DayWindow(screen, opens, prod, dist)
+        }
+        return DayComparison(window(t0, nowMs), window(y0, min(y0 + elapsed, t0)), window(y0, t0), elapsed)
     }
 }

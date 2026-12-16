@@ -106,7 +106,7 @@ class ExportTest {
         // one hero number first, then quiet figures
         assertTrue(doc.blocks.first() is Block.Hero); assertTrue(doc.blocks[1] is Block.Stats)
         assertEquals("3h 0m", (doc.blocks.first() as Block.Hero).value)
-        assertTrue((doc.blocks.first() as Block.Hero).note!!.contains("per day than the previous period"))
+        assertEquals("+50% per day vs the previous period (1h 30m vs 1h 0m per day)", (doc.blocks.first() as Block.Hero).note)
         // documents are compact: no package names or timestamps (those stay in CSV / JSON / Excel)
         listOf(md, txt, html).forEach { assertFalse(it.contains("com.insta")); assertFalse(it.contains("+00:00")) }
         val csv = ByteArrayOutputStream().also { CsvWriter.write(ReportTables.apps(d, all), it) }.toString("UTF-8")

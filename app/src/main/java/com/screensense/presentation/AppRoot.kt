@@ -15,6 +15,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.screensense.data.settings.SettingsRepository
 import com.screensense.data.usage.UsageAccessChecker
+import com.screensense.presentation.calibration.CalibrationScreen
+import com.screensense.presentation.types.UsageTypesScreen
 import com.screensense.presentation.export.ExportCenterScreen
 import com.screensense.presentation.export.ExportHistoryScreen
 import com.screensense.presentation.home.HomeScreen
@@ -31,7 +33,7 @@ class RootViewModel @Inject constructor(settings: SettingsRepository, val access
 }
 
 object Routes { const val ONBOARDING = "onboarding"; const val PERMISSION = "permission"; const val HOME = "home"
-    const val EXPORT = "export"; const val EXPORT_HISTORY = "export_history" }
+    const val EXPORT = "export"; const val EXPORT_HISTORY = "export_history"; const val CALIBRATION = "calibration"; const val TYPES = "types" }
 
 @Composable
 fun AppRoot(vm: RootViewModel = hiltViewModel()) {
@@ -56,11 +58,13 @@ fun AppRoot(vm: RootViewModel = hiltViewModel()) {
         }
         composable(Routes.HOME) {
             HomeScreen(onNeedPermission = { nav.navigate(Routes.PERMISSION) { launchSingleTop = true } },
-                onOpenExport = { nav.navigate(Routes.EXPORT) })
+                onOpenExport = { nav.navigate(Routes.EXPORT) }, onOpenCalibration = { nav.navigate(Routes.CALIBRATION) }, onOpenTypes = { nav.navigate(Routes.TYPES) })
         }
         composable(Routes.EXPORT) {
             ExportCenterScreen(onBack = { nav.popBackStack() }, onHistory = { nav.navigate(Routes.EXPORT_HISTORY) })
         }
+        composable(Routes.TYPES) { UsageTypesScreen(onBack = { nav.popBackStack() }) }
+        composable(Routes.CALIBRATION) { CalibrationScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.EXPORT_HISTORY) { ExportHistoryScreen(onBack = { nav.popBackStack() }) }
     }
 }

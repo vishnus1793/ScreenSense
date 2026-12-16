@@ -75,4 +75,14 @@ class PersonaTest {
         assertTrue(p.funFacts.any { it.contains("projection") })
         assertTrue(PersonaEngine.DISCLAIMER.contains("not a psychological test"))
     }
+
+    @Test fun everyTypeIsListedWithItsRuleAndYourNumbers() {
+        val p = PersonaEngine.analyze(report(7, listOf(Spec("com.insta", "Social Media", 100, 30, 14), Spec("com.x", "Other", 20, 2, 13))))!!
+        assertEquals(Archetype.entries.size, p.types.size)
+        assertEquals(Archetype.entries.toSet(), p.types.map { it.archetype }.toSet())
+        assertEquals(1, p.types.count { it.isPrimary }); assertEquals(p.primary, p.types.first { it.isPrimary }.archetype)
+        assertEquals(p.types.sortedByDescending { it.fitPercent }.map { it.fitPercent }, p.types.map { it.fitPercent })      // best match first
+        p.types.forEach { assertTrue(it.fitPercent in 0..100); assertTrue(it.yours.isNotBlank()); assertTrue(it.archetype.rule.isNotBlank()) }
+        assertEquals(p.fitPercent, p.types.first { it.isPrimary }.fitPercent)
+    }
 }

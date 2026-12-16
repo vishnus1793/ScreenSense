@@ -41,6 +41,22 @@ enum class Archetype(val title: String, val emoji: String, val tagline: String, 
         "Check the trends weekly to spot shifts early.")
 }
 
+/** How a type is decided, in plain words. These mirror the thresholds used in PersonaEngine.analyze. */
+val Archetype.rule: String get() = when (this) {
+    Archetype.NIGHT_OWL -> "Starts at 15% of your usage between 10 PM and 5 AM and is a full match at 40%."
+    Archetype.SOCIAL -> "Social plus messaging apps: starts at 30% of your screen time, full match at 60%."
+    Archetype.FOCUSED -> "Productive apps from 15% of your time (full at 40%), combined with sessions averaging 3 to 10 minutes."
+    Archetype.QUICK_CHECKER -> "8 to 25 app opens per hour of screen time, combined with short sessions (about 1 to 6 minutes)."
+    Archetype.STREAMER -> "Entertainment apps: starts at 25% of your screen time, full match at 55%."
+    Archetype.GAMER -> "Games: starts at 20% of your screen time, full match at 50%."
+    Archetype.EXPLORER -> "6 to 12 apps that each take 3% or more of your time, with no single app dominating."
+    Archetype.MINIMALIST -> "Full match under 1 hour of screen time per day, fading out by 3 hours."
+    Archetype.MARATHONER -> "25% to 60% of your session time in unbroken sessions of 30 minutes or more."
+    Archetype.BALANCED -> "Shown when no other type reaches a 45% match: the more evenly your habits are spread, the higher it scores."
+}
+
+data class TypeFit(val archetype: Archetype, val fitPercent: Int, val yours: String, val isPrimary: Boolean)
+
 data class Trait(val name: String, val emoji: String, val score: Int?, val evidence: String, val blurb: String)
 enum class Confidence(val label: String) { LOW("Low"), MEDIUM("Medium"), HIGH("High") }
 
@@ -48,6 +64,8 @@ data class Persona(
     val primary: Archetype, val secondary: Archetype?, val fitPercent: Int,
     val traits: List<Trait>, val whyThis: List<String>, val funFacts: List<String>,
     val confidence: Confidence, val confidenceNote: String, val daysAnalyzed: Int,
+    /** All 10 types, best match first, each with the numbers that produced its score. */
+    val types: List<TypeFit>,
 )
 
 /**
@@ -131,7 +149,8 @@ object PersonaEngine {
         ).sortedByDescending { it.second }
         val best = fits.first()
         val primary = if (best.second >= 0.45) best.first else Archetype.BALANCED
-        val fit = if (primary == Archetype.BALANCED) 0.5 else best.second
+        val balancedFit = (1.0 - best.second).coerceIn(0.0, 1.0)
+        val fit = if (primary == Archetype.BALANCED) balancedFit else best.second
         val secondary = fits.firstOrNull { it.first != primary && it.second >= 0.5 }?.first
 
         val days = t.daysWithData
@@ -140,7 +159,23 @@ object PersonaEngine {
             days < 7 -> Confidence.MEDIUM to "Based on $days days of data. It gets steadier after a full week."
             else -> Confidence.HIGH to "Based on $days days of data."
         }
-        return Persona(primary, secondary, (fit * 100).roundToInt(), traits, why(primary, m, d), funFacts(d, m), conf, note, days)
+        val types = (fits + (Archetype.BALANCED to balancedFit)).sortedByDescending { it.second }
+            .map { (a, f) -> TypeFit(a, (f * 100).roundToInt(), yours(a, m, best), a == primary) }
+        return Persona(primary, secondary, (fit * 100).roundToInt(), traits, why(primary, m, d), funFacts(d, m), conf, note, days, types)
+    }
+
+    /** The user's own numbers behind each type's score. */
+    private fun yours(a: Archetype, m: M, best: Pair<Archetype, Double>): String = when (a) {
+        Archetype.NIGHT_OWL -> m.night?.let { "${pct(it)} of your usage is between 10 PM and 5 AM." } ?: "Not enough session data to measure."
+        Archetype.SOCIAL -> "Social and messaging apps take ${pct(m.socialComm)} of your screen time."
+        Archetype.FOCUSED -> "Productive apps ${pct(m.prod)}; average session ${f1(m.avgSessionMin)} min."
+        Archetype.QUICK_CHECKER -> "${f1(m.opensPerHour)} opens per hour; average session ${f1(m.avgSessionMin)} min."
+        Archetype.STREAMER -> "Entertainment apps take ${pct(m.ent)} of your screen time."
+        Archetype.GAMER -> "Games take ${pct(m.gaming)} of your screen time."
+        Archetype.EXPLORER -> "${m.diversity} apps at 3% or more; your top app takes ${pct(m.topShare)}."
+        Archetype.MINIMALIST -> "You average ${Fmt.duration((m.avgDailyMin * 60_000).toLong())} per day with data."
+        Archetype.MARATHONER -> m.longShare?.let { "${pct(it)} of your session time is in sessions of 30 minutes or more." } ?: "Not enough session data to measure."
+        Archetype.BALANCED -> "Closest other type: ${best.first.title} at ${(best.second * 100).roundToInt()}%."
     }
 
     private fun why(a: Archetype, m: M, d: ReportData): List<String> = when (a) {

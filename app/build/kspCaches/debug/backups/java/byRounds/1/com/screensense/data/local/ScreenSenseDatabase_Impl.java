@@ -13,6 +13,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.sqlite.db.SupportSQLiteOpenHelper;
 import com.screensense.data.local.dao.AppCategoryDao;
 import com.screensense.data.local.dao.AppCategoryDao_Impl;
+import com.screensense.data.local.dao.AppFilterDao;
+import com.screensense.data.local.dao.AppFilterDao_Impl;
 import com.screensense.data.local.dao.AppUsageDao;
 import com.screensense.data.local.dao.AppUsageDao_Impl;
 import com.screensense.data.local.dao.DailySummaryDao;
@@ -55,10 +57,12 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
 
   private volatile ExportRecordDao _exportRecordDao;
 
+  private volatile AppFilterDao _appFilterDao;
+
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(2) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(3) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `app_usage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `packageName` TEXT NOT NULL, `appName` TEXT NOT NULL, `category` TEXT NOT NULL, `usageDate` TEXT NOT NULL, `totalDuration` INTEGER NOT NULL, `launchCount` INTEGER NOT NULL, `firstUsed` INTEGER NOT NULL, `lastUsed` INTEGER NOT NULL)");
@@ -75,8 +79,9 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
         db.execSQL("CREATE TABLE IF NOT EXISTS `goal` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `goalType` TEXT NOT NULL, `targetDuration` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `isEnabled` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `export_record` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fileName` TEXT NOT NULL, `format` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `periodStart` TEXT NOT NULL, `periodEnd` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, `status` TEXT NOT NULL, `filePath` TEXT NOT NULL, `configJson` TEXT NOT NULL)");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_export_record_createdAt` ON `export_record` (`createdAt`)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `app_filter` (`packageName` TEXT NOT NULL, `ignored` INTEGER NOT NULL, `auto` INTEGER NOT NULL, PRIMARY KEY(`packageName`))");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '44c177b31e60c46509ef000f90f82747')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '45ed2f0db4887c43d6db4cca1ba729ba')");
       }
 
       @Override
@@ -88,6 +93,7 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
         db.execSQL("DROP TABLE IF EXISTS `app_category`");
         db.execSQL("DROP TABLE IF EXISTS `goal`");
         db.execSQL("DROP TABLE IF EXISTS `export_record`");
+        db.execSQL("DROP TABLE IF EXISTS `app_filter`");
         final List<? extends RoomDatabase.Callback> _callbacks = mCallbacks;
         if (_callbacks != null) {
           for (RoomDatabase.Callback _callback : _callbacks) {
@@ -254,9 +260,22 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
                   + " Expected:\n" + _infoExportRecord + "\n"
                   + " Found:\n" + _existingExportRecord);
         }
+        final HashMap<String, TableInfo.Column> _columnsAppFilter = new HashMap<String, TableInfo.Column>(3);
+        _columnsAppFilter.put("packageName", new TableInfo.Column("packageName", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsAppFilter.put("ignored", new TableInfo.Column("ignored", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsAppFilter.put("auto", new TableInfo.Column("auto", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        final HashSet<TableInfo.ForeignKey> _foreignKeysAppFilter = new HashSet<TableInfo.ForeignKey>(0);
+        final HashSet<TableInfo.Index> _indicesAppFilter = new HashSet<TableInfo.Index>(0);
+        final TableInfo _infoAppFilter = new TableInfo("app_filter", _columnsAppFilter, _foreignKeysAppFilter, _indicesAppFilter);
+        final TableInfo _existingAppFilter = TableInfo.read(db, "app_filter");
+        if (!_infoAppFilter.equals(_existingAppFilter)) {
+          return new RoomOpenHelper.ValidationResult(false, "app_filter(com.screensense.data.local.entity.AppFilterEntity).\n"
+                  + " Expected:\n" + _infoAppFilter + "\n"
+                  + " Found:\n" + _existingAppFilter);
+        }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "44c177b31e60c46509ef000f90f82747", "3561ff3e7a302b512c9982cc79b6f3f9");
+    }, "45ed2f0db4887c43d6db4cca1ba729ba", "509aec3500aceae01e9343d600fcc603");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;
@@ -267,7 +286,7 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
   protected InvalidationTracker createInvalidationTracker() {
     final HashMap<String, String> _shadowTablesMap = new HashMap<String, String>(0);
     final HashMap<String, Set<String>> _viewTables = new HashMap<String, Set<String>>(0);
-    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "app_usage","usage_session","daily_summary","insight","app_category","goal","export_record");
+    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "app_usage","usage_session","daily_summary","insight","app_category","goal","export_record","app_filter");
   }
 
   @Override
@@ -283,6 +302,7 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
       _db.execSQL("DELETE FROM `app_category`");
       _db.execSQL("DELETE FROM `goal`");
       _db.execSQL("DELETE FROM `export_record`");
+      _db.execSQL("DELETE FROM `app_filter`");
       super.setTransactionSuccessful();
     } finally {
       super.endTransaction();
@@ -304,6 +324,7 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
     _typeConvertersMap.put(InsightDao.class, InsightDao_Impl.getRequiredConverters());
     _typeConvertersMap.put(GoalDao.class, GoalDao_Impl.getRequiredConverters());
     _typeConvertersMap.put(ExportRecordDao.class, ExportRecordDao_Impl.getRequiredConverters());
+    _typeConvertersMap.put(AppFilterDao.class, AppFilterDao_Impl.getRequiredConverters());
     return _typeConvertersMap;
   }
 
@@ -416,6 +437,20 @@ public final class ScreenSenseDatabase_Impl extends ScreenSenseDatabase {
           _exportRecordDao = new ExportRecordDao_Impl(this);
         }
         return _exportRecordDao;
+      }
+    }
+  }
+
+  @Override
+  public AppFilterDao appFilterDao() {
+    if (_appFilterDao != null) {
+      return _appFilterDao;
+    } else {
+      synchronized(this) {
+        if(_appFilterDao == null) {
+          _appFilterDao = new AppFilterDao_Impl(this);
+        }
+        return _appFilterDao;
       }
     }
   }

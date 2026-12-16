@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao interface SessionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAll(items: List<UsageSessionEntity>)
     @Query("DELETE FROM usage_session WHERE startTime >= :from AND startTime < :to") suspend fun deleteBetween(from: Long, to: Long)
+    @Query("SELECT MIN(startTime) FROM usage_session") suspend fun minStart(): Long?
+    @Query("SELECT MAX(startTime) FROM usage_session") suspend fun maxStart(): Long?
     @Query("SELECT * FROM usage_session WHERE startTime >= :from AND startTime < :to ORDER BY startTime")
     suspend fun between(from: Long, to: Long): List<UsageSessionEntity>
 }
@@ -50,4 +52,10 @@ import kotlinx.coroutines.flow.Flow
     @Insert suspend fun insert(item: ExportRecordEntity): Long
     @Query("SELECT * FROM export_record ORDER BY createdAt DESC") fun observeAll(): Flow<List<ExportRecordEntity>>
     @Query("DELETE FROM export_record WHERE id = :id") suspend fun delete(id: Long)
+}
+
+@Dao interface AppFilterDao {
+    @Query("SELECT * FROM app_filter") suspend fun getAll(): List<AppFilterEntity>
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertIfAbsent(items: List<AppFilterEntity>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun upsert(item: AppFilterEntity)
 }

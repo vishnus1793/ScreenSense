@@ -57,3 +57,7 @@ data class ExportRecordEntity(
     /** Resolved ExportConfig (fixed custom dates) so the export can be regenerated. */
     val configJson: String,
 )
+
+/** Which apps count towards screen time. `auto` = detected (launcher, keyboard...); user choices always win. */
+@Entity(tableName = "app_filter")
+data class AppFilterEntity(@PrimaryKey val packageName: String, val ignored: Boolean, val auto: Boolean)

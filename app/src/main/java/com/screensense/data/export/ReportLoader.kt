@@ -26,7 +26,8 @@ class ReportLoader @Inject constructor(
         fun ms(d: LocalDate) = d.atStartOfDay(zone).toInstant().toEpochMilli()
         val apps = db.appUsageDao().range(range.start.toString(), range.end.toString())
         val summaries = db.dailySummaryDao().range(range.start.toString(), range.end.toString())
-        val sessions = db.sessionDao().between(ms(range.start), ms(range.end.plusDays(1)))
+        val ignored = db.appFilterDao().getAll().filter { it.ignored }.map { it.packageName }.toSet()
+        val sessions = db.sessionDao().between(ms(range.start), ms(range.end.plusDays(1))).filter { it.packageName !in ignored }
         val prev = prevRange?.let { db.dailySummaryDao().range(it.start.toString(), it.end.toString()) } ?: emptyList()
         val overrides = db.appCategoryDao().getAll().associateBy { it.packageName }
         val version = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "unknown"

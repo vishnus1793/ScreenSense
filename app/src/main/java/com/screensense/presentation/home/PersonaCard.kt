@@ -17,7 +17,7 @@ import com.screensense.presentation.components.SoftPanel
 import com.screensense.presentation.components.TraitBar
 
 @Composable
-fun PersonaCard(persona: Persona?, modifier: Modifier = Modifier) {
+fun PersonaCard(persona: Persona?, modifier: Modifier = Modifier, onExplore: (() -> Unit)? = null) {
     SoftPanel(modifier.testTag("persona_card")) {
         SectionLabel("Your usage type")
         Spacer(Modifier.height(10.dp))
@@ -57,6 +57,9 @@ fun PersonaCard(persona: Persona?, modifier: Modifier = Modifier) {
                 Text(PersonaEngine.DISCLAIMER, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.testTag("persona_toggle")) { Text(if (expanded) "Show less" else "See full profile") }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.testTag("persona_toggle")) { Text(if (expanded) "Show less" else "See full profile") }
+            if (onExplore != null) TextButton(onClick = onExplore, modifier = Modifier.testTag("explore_types")) { Text("Explore all types") }
+        }
     }
 }

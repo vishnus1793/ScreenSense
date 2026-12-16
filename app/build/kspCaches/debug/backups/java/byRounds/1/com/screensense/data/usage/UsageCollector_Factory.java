@@ -33,28 +33,33 @@ public final class UsageCollector_Factory implements Factory<UsageCollector> {
 
   private final Provider<CategoryClassifier> classifierProvider;
 
+  private final Provider<SystemAppDetector> detectorProvider;
+
   public UsageCollector_Factory(Provider<Context> ctxProvider,
       Provider<ScreenSenseDatabase> dbProvider, Provider<UsageAccessChecker> accessProvider,
-      Provider<CategoryClassifier> classifierProvider) {
+      Provider<CategoryClassifier> classifierProvider,
+      Provider<SystemAppDetector> detectorProvider) {
     this.ctxProvider = ctxProvider;
     this.dbProvider = dbProvider;
     this.accessProvider = accessProvider;
     this.classifierProvider = classifierProvider;
+    this.detectorProvider = detectorProvider;
   }
 
   @Override
   public UsageCollector get() {
-    return newInstance(ctxProvider.get(), dbProvider.get(), accessProvider.get(), classifierProvider.get());
+    return newInstance(ctxProvider.get(), dbProvider.get(), accessProvider.get(), classifierProvider.get(), detectorProvider.get());
   }
 
   public static UsageCollector_Factory create(Provider<Context> ctxProvider,
       Provider<ScreenSenseDatabase> dbProvider, Provider<UsageAccessChecker> accessProvider,
-      Provider<CategoryClassifier> classifierProvider) {
-    return new UsageCollector_Factory(ctxProvider, dbProvider, accessProvider, classifierProvider);
+      Provider<CategoryClassifier> classifierProvider,
+      Provider<SystemAppDetector> detectorProvider) {
+    return new UsageCollector_Factory(ctxProvider, dbProvider, accessProvider, classifierProvider, detectorProvider);
   }
 
   public static UsageCollector newInstance(Context ctx, ScreenSenseDatabase db,
-      UsageAccessChecker access, CategoryClassifier classifier) {
-    return new UsageCollector(ctx, db, access, classifier);
+      UsageAccessChecker access, CategoryClassifier classifier, SystemAppDetector detector) {
+    return new UsageCollector(ctx, db, access, classifier, detector);
   }
 }

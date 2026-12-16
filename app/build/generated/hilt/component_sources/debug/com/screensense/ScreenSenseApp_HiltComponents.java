@@ -3,11 +3,13 @@ package com.screensense;
 import androidx.hilt.work.HiltWrapper_WorkerFactoryModule;
 import com.screensense.di.DatabaseModule;
 import com.screensense.presentation.RootViewModel_HiltModules;
+import com.screensense.presentation.calibration.CalibrationViewModel_HiltModules;
 import com.screensense.presentation.export.ExportHistoryViewModel_HiltModules;
 import com.screensense.presentation.export.ExportViewModel_HiltModules;
 import com.screensense.presentation.home.HomeViewModel_HiltModules;
 import com.screensense.presentation.onboarding.OnboardingViewModel_HiltModules;
 import com.screensense.presentation.permission.PermissionViewModel_HiltModules;
+import com.screensense.presentation.types.UsageTypesViewModel_HiltModules;
 import com.screensense.worker.UsageCollectionWorker_HiltModule;
 import dagger.Binds;
 import dagger.Component;
@@ -162,6 +164,7 @@ public final class ScreenSenseApp_HiltComponents {
 
   @Subcomponent(
       modules = {
+          CalibrationViewModel_HiltModules.KeyModule.class,
           ExportHistoryViewModel_HiltModules.KeyModule.class,
           ExportViewModel_HiltModules.KeyModule.class,
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
@@ -171,7 +174,8 @@ public final class ScreenSenseApp_HiltComponents {
           PermissionViewModel_HiltModules.KeyModule.class,
           RootViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
-          ViewModelCBuilderModule.class
+          ViewModelCBuilderModule.class,
+          UsageTypesViewModel_HiltModules.KeyModule.class
       }
   )
   @ActivityRetainedScoped
@@ -207,13 +211,15 @@ public final class ScreenSenseApp_HiltComponents {
 
   @Subcomponent(
       modules = {
+          CalibrationViewModel_HiltModules.BindsModule.class,
           ExportHistoryViewModel_HiltModules.BindsModule.class,
           ExportViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
           OnboardingViewModel_HiltModules.BindsModule.class,
           PermissionViewModel_HiltModules.BindsModule.class,
-          RootViewModel_HiltModules.BindsModule.class
+          RootViewModel_HiltModules.BindsModule.class,
+          UsageTypesViewModel_HiltModules.BindsModule.class
       }
   )
   @ViewModelScoped
